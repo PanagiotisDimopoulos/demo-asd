@@ -27,6 +27,10 @@
       Κάθε κράτηση μπορεί να διαρκεί έως 3 ώρες.
     </p>
 
+    <div role="status">
+      <p id="demo-notice" class="notice" hidden></p>
+    </div>
+
     <svg class="illustration" viewBox="0 0 480 200" role="img" aria-labelledby="illu-rooms-title" focusable="false">
       <title id="illu-rooms-title">Απεικόνιση αίθουσας μελέτης με τραπέζι, καρέκλες, λάμπα και βιβλιοθήκη</title>
       <rect width="480" height="200" fill="#dfe8f3"/>
@@ -78,6 +82,11 @@
         <div class="field">
           <label for="f-date">Ημερομηνία</label>
           <input type="date" id="f-date" name="date">
+        </div>
+
+        <div class="field">
+          <label for="f-time">Ώρα</label>
+          <select id="f-time" name="time"></select>
         </div>
 
         <div class="field">
