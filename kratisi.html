@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Νέα κράτηση – Αίθουσες Μελέτης</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Μετάβαση στο κυρίως περιεχόμενο</a>
+
+  <header class="site-header">
+    <p class="site-title">Αίθουσες Μελέτης – Βιβλιοθήκη Πανεπιστημίου</p>
+    <nav aria-label="Κύριο μενού">
+      <ul class="nav-list">
+        <li><a href="index.html">Αίθουσες</a></li>
+        <li><a href="kratisi.html" aria-current="page">Νέα κράτηση</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1>Νέα κράτηση</h1>
+
+    <section id="error-summary" class="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+      <h2 id="error-summary-title">Υπάρχουν λάθη στη φόρμα</h2>
+      <p>Διόρθωσε τα παρακάτω και πάτησε ξανά «Ολοκλήρωση κράτησης»:</p>
+      <ul id="error-list"></ul>
+    </section>
+
+    <div id="booking-area" class="booking-layout">
+      <form id="booking-form" novalidate>
+        <p class="intro">
+          Όλα τα πεδία είναι υποχρεωτικά. Η κράτηση είναι δοκιμαστική:
+          δεν αποθηκεύεται και δεν στέλνεται πουθενά.
+        </p>
+
+        <div class="field">
+          <label for="room">Αίθουσα</label>
+          <p class="hint" id="hint-room"></p>
+          <select id="room" name="room" required aria-describedby="hint-room err-room"></select>
+          <p class="error" id="err-room"></p>
+        </div>
+
+        <div class="field">
+          <label for="date">Ημερομηνία</label>
+          <p class="hint" id="hint-date">Δευτέρα–Παρασκευή 08:00–22:00, Σάββατο 09:00–17:00. Την Κυριακή είμαστε κλειστά.</p>
+          <input type="date" id="date" name="date" required aria-describedby="hint-date err-date">
+          <p class="error" id="err-date"></p>
+        </div>
+
+        <div class="field">
+          <label for="start">Ώρα έναρξης</label>
+          <select id="start" name="start" required aria-describedby="err-start"></select>
+          <p class="error" id="err-start"></p>
+        </div>
+
+        <div class="field">
+          <label for="duration">Διάρκεια</label>
+          <p class="hint" id="hint-duration">Έως 3 ώρες ανά κράτηση.</p>
+          <select id="duration" name="duration" required aria-describedby="hint-duration err-duration">
+            <option value="">Επίλεξε διάρκεια</option>
+            <option value="1">1 ώρα</option>
+            <option value="2">2 ώρες</option>
+            <option value="3">3 ώρες</option>
+          </select>
+          <p class="error" id="err-duration"></p>
+        </div>
+
+        <div class="field">
+          <label for="people">Αριθμός ατόμων</label>
+          <p class="hint" id="hint-people">Όχι περισσότερα από τη χωρητικότητα της αίθουσας.</p>
+          <input type="number" id="people" name="people" min="1" inputmode="numeric" required aria-describedby="hint-people err-people">
+          <p class="error" id="err-people"></p>
+        </div>
+
+        <div class="field">
+          <label for="purpose">Σκοπός</label>
+          <p class="hint" id="hint-purpose">Επίλεξε τον κύριο λόγο της κράτησης.</p>
+          <select id="purpose" name="purpose" required aria-describedby="hint-purpose err-purpose">
+            <option value="">Επίλεξε σκοπό</option>
+            <option value="individual">Ατομική μελέτη</option>
+            <option value="group">Ομαδική εργασία</option>
+            <option value="exams">Προετοιμασία για εξετάσεις</option>
+            <option value="presentation">Εξάσκηση σε παρουσίαση</option>
+            <option value="other">Άλλο</option>
+          </select>
+          <p class="error" id="err-purpose"></p>
+        </div>
+
+        <div class="field">
+          <label for="fullname">Ονοματεπώνυμο</label>
+          <input type="text" id="fullname" name="fullname" autocomplete="name" required aria-describedby="err-fullname">
+          <p class="error" id="err-fullname"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email πανεπιστημίου</label>
+          <p class="hint" id="hint-email">Παράδειγμα: onoma@univ.gr</p>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="hint-email err-email">
+          <p class="error" id="err-email"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="button">Ολοκλήρωση κράτησης</button>
+          <a class="button button-secondary" href="index.html">Ακύρωση</a>
+        </div>
+      </form>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Σύνοψη κράτησης</h2>
+        <svg class="illustration" viewBox="0 0 240 150" role="img" aria-labelledby="illu-booking-title" focusable="false">
+          <title id="illu-booking-title">Απεικόνιση ημερολογίου και ρολογιού</title>
+          <rect width="240" height="150" fill="#dfe8f3"/>
+          <!-- Ημερολόγιο -->
+          <rect x="20" y="22" width="120" height="106" rx="6" fill="#ffffff" stroke="#1f3a5f" stroke-width="3"/>
+          <rect x="20" y="22" width="120" height="26" rx="6" fill="#1f3a5f"/>
+          <rect x="44" y="12" width="6" height="18" rx="2" fill="#5f6b7a"/>
+          <rect x="110" y="12" width="6" height="18" rx="2" fill="#5f6b7a"/>
+          <rect x="32" y="58" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="56" y="58" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="80" y="58" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="104" y="58" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="32" y="80" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="56" y="80" width="16" height="14" fill="#c25e00"/>
+          <rect x="80" y="80" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="104" y="80" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="32" y="102" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="56" y="102" width="16" height="14" fill="#c3d1e3"/>
+          <rect x="80" y="102" width="16" height="14" fill="#c3d1e3"/>
+          <!-- Ρολόι -->
+          <circle cx="190" cy="92" r="38" fill="#ffffff" stroke="#1f3a5f" stroke-width="4"/>
+          <line x1="190" y1="92" x2="190" y2="66" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round"/>
+          <line x1="190" y1="92" x2="208" y2="102" stroke="#c25e00" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="190" cy="92" r="4" fill="#1f3a5f"/>
+        </svg>
+        <dl id="summary-details" class="details"></dl>
+      </aside>
+    </div>
+
+    <section id="confirmation" class="confirmation" tabindex="-1" aria-labelledby="confirmation-title" hidden>
+      <h2 id="confirmation-title">Η κράτησή σου ολοκληρώθηκε</h2>
+      <p>Αυτή είναι δοκιμαστική κράτηση: δεν στάλθηκε και δεν αποθηκεύτηκε τίποτα.</p>
+      <dl id="confirmation-details" class="details"></dl>
+      <div class="actions">
+        <a class="button" href="kratisi.html">Νέα κράτηση</a>
+        <a class="button button-secondary" href="index.html">Πίσω στις αίθουσες</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Ωράριο βιβλιοθήκης: Δευτέρα–Παρασκευή 08:00–22:00, Σάββατο 09:00–17:00.</p>
+    <p>Τα δεδομένα της σελίδας είναι ψεύτικα και φτιάχτηκαν για εκπαιδευτικούς σκοπούς (μάθημα αξιολόγησης διεπαφών).</p>
+  </footer>
+</body>
+</html>
